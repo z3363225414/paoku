@@ -1,0 +1,238 @@
+[
+ {
+  "t": 0,
+  "sfx": "score",
+  "name": "light",
+  "scene": "cold"
+ },
+ {
+  "t": 1.275,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 2.264,
+  "sfx": "score",
+  "name": "soft",
+  "scene": "cold"
+ },
+ {
+  "t": 18.615,
+  "sfx": "score",
+  "name": "light",
+  "scene": "cold"
+ },
+ {
+  "t": 20,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 20.708333333333332,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 21.4,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 22.091666666666665,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 22.166666666666668,
+  "sfx": "ding",
+  "scene": "cold"
+ },
+ {
+  "t": 25.558333333333334,
+  "sfx": "whoosh",
+  "scene": "cold"
+ },
+ {
+  "t": 28.916666666666668,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 28.916666666666668,
+  "sfx": "click",
+  "scene": "cold"
+ },
+ {
+  "t": 31.594,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "cold"
+ },
+ {
+  "t": 35.025,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 35.975,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 41.978,
+  "sfx": "score",
+  "name": "melody",
+  "scene": "cold"
+ },
+ {
+  "t": 51.15,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 52.31666666666667,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 53.00833333333333,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 53.708333333333336,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 54.17,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "cold"
+ },
+ {
+  "t": 54.4,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 54.475,
+  "sfx": "ding",
+  "scene": "cold"
+ },
+ {
+  "t": 55.93333333333333,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 56.333333333333336,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 57.108333333333334,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 57.858333333333334,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 72.144,
+  "sfx": "score",
+  "name": "light",
+  "scene": "cold"
+ },
+ {
+  "t": 80.75,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 82.65,
+  "sfx": "score",
+  "name": "melody",
+  "scene": "cold"
+ },
+ {
+  "t": 83.9,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 84.6,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 85.34166666666667,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 86.31666666666666,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 86.31666666666666,
+  "sfx": "ding",
+  "scene": "cold"
+ },
+ {
+  "t": 92.943,
+  "sfx": "score",
+  "name": "sparkle",
+  "scene": "cold"
+ },
+ {
+  "t": 94.4,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 95.1,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 95.79166666666667,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 96.48333333333333,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 108.356,
+  "sfx": "score",
+  "name": "soft",
+  "scene": "cold"
+ },
+ {
+  "t": 108.78333333333333,
+  "sfx": "step",
+  "scene": "cold"
+ },
+ {
+  "t": 108.78333333333333,
+  "sfx": "confetti",
+  "scene": "cold"
+ },
+ {
+  "t": 108.78333333333333,
+  "sfx": "score",
+  "name": "finale",
+  "scene": "cold"
+ },
+ {
+  "t": 108.88333333333333,
+  "sfx": "coin",
+  "scene": "cold"
+ }
+]

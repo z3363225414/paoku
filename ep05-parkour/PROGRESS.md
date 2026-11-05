@@ -32,10 +32,13 @@
 - [x] 分镜旁白 → `script.json`（9 段 24 句，估计 2:45：冷开场先跳 → 现实跑酷的来历 → 不能疾跑的年代（失败一次、回存档点）→ Beta 1.8 疾跑 → 跑酷图 → 服务器（Minr、Hypixel）→ 跳法的名字 → Parkour Paradise → Parkour Civilization → 最后一跳）
 - [x] 动作系统扩展（`motion.js`）：空中控制改回原版、疾跑起跳前冲按原版结果校准（平地疾跑最远 4 格、3+1；走着跳最远 3 格；`tools/jumptest.mjs`）、卡边起跳 `edgeJump`、掉落 `fallY`、梯子 / 藤蔓（2.35 格/秒）
 - [x] 跑酷图 + 怎么跑 → `src/course.js`（不依赖 THREE，`node tools/coursetest.mjs ep05-parkour` 按时间轴跑一遍模拟、列出每次起跳 / 掉落 / 晚开始的段）；整期 `scenes.js`（存档点、计时、掉落一次回存档点、信标终点、进度、卡片、封面）；按估计时间轴抽帧看过
+- [x] 配音（4 个云端会话并行，每句 4 遍挑最好）→ 真时间轴 2:05（124.7 秒）；回听全部和原文一致（疾跑→急跑是同音；英文名识别成 parker、heke 之类是识别问题）
+- [x] 按真时间轴复查：`coursetest` 每一跳都落地（只有故意的那一次掉下去），最快转身 173°/秒；修了 P10 看路线时被梯子墙挡住、爬梯子时的视角；字体裁剪、音效点（45 个）、混音、封面
 
 ## 下一步
 
-配音（4 个云端会话在跑：session_012Uj5ydwXPaAjUgZa71jd3K P01–P06、session_012Uj5yeTfNHKs9sqvcUKvQX P07–P12、session_012Uj5ybqXvLuhuEn5G4unUa P13–P18、session_012Uj5yfjqVF39Ce3p2JdZc1 P19–P24）。四批都推上来以后：`git pull` → `python3 tools/tts.py ep05-parkour` 出真时间轴 → `node tools/coursetest.mjs ep05-parkour` 查有没有晚了 / 掉下去 → 抽帧复查 → 字体裁剪、`render.mjs cues`、`audio.py` 混音 → 分段渲染。（原计划：配音分给 4 个云端会话（P01–P06、P07–P12、P13–P18、P19–P24，各自 `tools/tts.py ep05-parkour --only ...` 后推送 `data/tts/`）；本机同时写动作系统扩展（疾跑跳、梯子）和整期 `scenes.js`。四批都推上来以后：`git pull` → `python3 tools/tts.py ep05-parkour` 出真时间轴。
+分段渲染（60 帧，7 段 × 20 秒，4 个云端会话：PARTS=0-1、2-3、4-5、6-6，各自推送）→ 本机 `git pull` 后 `FPS=60 tools/render_parts.sh ep05-parkour` 拼接 →
+（超过 90 MB 才两遍编码）→ **1080p 先提交仓库**、撤掉分段 → 720p60 预览发用户 → 关掉定时任务 `trig_01P6igb21fWh4zjfkNt8siD1` → `publish.md`、README 收尾。
 
 ## 环境（新会话要先装好）
 

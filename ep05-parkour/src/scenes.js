@@ -279,7 +279,7 @@ SCENES.__cover = {
 };
 SCENES.__cover43 = {
   ...coverBase,
-  frame() { const st = coverStage(); coverLook(st, [-8, 10, -33], [2, 6, -50], 50); return st; },
+  frame() { const st = coverStage(); coverLook(st, [-8, 12, -33], [2, 10, -50], 50); return st; },
   overlay(g) {
     const gr = g.createLinearGradient(0, 0, 0, H * 0.6);
     gr.addColorStop(0, 'rgba(6,12,24,0.82)'); gr.addColorStop(0.65, 'rgba(6,12,24,0.4)'); gr.addColorStop(1, 'rgba(6,12,24,0)');
