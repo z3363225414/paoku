@@ -28,10 +28,12 @@
 ## 进度
 
 - [x] 接入 `paoku`，复制 EP04 的工具链和代码，写 `CLAUDE.md`、本文件、`FEEDBACK.md`
+- [x] 史料检索 → `facts.md`（12 条 + 能说 / 不能说；钩子：2011 年 9 月 Beta 1.8 加入疾跑，疾跑跳才能跨四格）
+- [x] 分镜旁白 → `script.json`（9 段 24 句，估计 2:45：冷开场先跳 → 现实跑酷的来历 → 不能疾跑的年代（失败一次、回存档点）→ Beta 1.8 疾跑 → 跑酷图 → 服务器（Minr、Hypixel）→ 跳法的名字 → Parkour Paradise → Parkour Civilization → 最后一跳）
 
 ## 下一步
 
-史料检索（计划第 1 步）。
+配音分给 4 个云端会话（P01–P06、P07–P12、P13–P18、P19–P24，各自 `tools/tts.py ep05-parkour --only ...` 后推送 `data/tts/`）；本机同时写动作系统扩展（疾跑跳、梯子）和整期 `scenes.js`。四批都推上来以后：`git pull` → `python3 tools/tts.py ep05-parkour` 出真时间轴。
 
 ## 环境（新会话要先装好）
 
