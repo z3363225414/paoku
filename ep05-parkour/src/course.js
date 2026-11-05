@@ -13,7 +13,7 @@ const pillar = (x, z, top, type, depth = 6) => { box(x, x, top - depth, top - 1,
 // ---- 起点、热身
 box(-1, 1, 0, 0, -3, 0, (x, y, z) => ((x + z) & 1 ? 'iron' : 'stone'));
 box(-1, 1, -2, -1, -3, 0, 'stone_dark');
-box(-1, 1, 0, 0, -9, -7, 'wool_lime');
+box(-1, 1, 0, 0, -9, -7, 'wool_green');
 // ---- 不能疾跑的年代：隔两格一个的单方块（走着跳）
 [-12, -15, -18].forEach((z, i) => pillar(0, z, 0, ['wool_cyan', 'wool_blue', 'wool_cyan'][i], 3));
 box(-1, 1, 0, 0, -23, -21, 'wool_white'); box(-1, 1, -1, -1, -23, -21, 'stone_dark');
@@ -35,7 +35,7 @@ box(13, 14, 6, 6, -54, -52, 'wool_cyan'); box(13, 14, 4, 5, -54, -52, 'stone_dar
 box(17, 19, 6, 6, -54, -52, 'wool_white'); box(17, 19, 4, 5, -54, -52, 'stone_dark');
 // ---- headhitter：起跳的地方头顶 2 格高有一排方块
 box(19, 20, 9, 9, -54, -52, 'glass');
-box(21, 22, 6, 6, -54, -50, 'wool_lime'); box(21, 22, 4, 5, -54, -50, 'stone_dark');
+box(21, 22, 6, 6, -54, -50, 'wool_green'); box(21, 22, 4, 5, -54, -50, 'stone_dark');
 // ---- neo：一堵墙挡在正前方，绕过墙的北端跳过去
 box(23, 23, 6, 9, -52, -48, 'bricks');
 box(24, 25, 6, 6, -52, -50, 'wool_orange'); box(24, 25, 4, 5, -52, -50, 'stone_dark');
