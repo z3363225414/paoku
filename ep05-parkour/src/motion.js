@@ -14,7 +14,10 @@
 
 export const HZ = 120, DT = 1 / HZ;
 const K_GROUND = -Math.log(0.546) / 0.05;         // 12.1 /s
-const K_AIR = -Math.log(0.91) / 0.05 * 0.55;      // 空中几乎保持原来的水平速度，只能小幅改方向
+const K_AIR = -Math.log(0.91) / 0.05;             // 1.89/s：原版空中每 tick × 0.91（EP05 跑酷要用到空中转向，不再减弱）
+const CLIMB_V = 2.35;
+// 疾跑起跳的额外前冲（原版起跳那一 tick 沿朝向加 0.2 格/tick，随后空气阻力吃掉一部分）：按原版的结果校准——平地疾跑跳最远跨 4 格、跨不过 5 格（tools/jumptest.mjs）
+const SPRINT_KICK = 2.0;                               // 爬梯子 / 藤蔓：原版每 tick 0.1176 格
 const SPEED = { walk: 4.317, sprint: 5.612, sneak: 1.295, stop: 0 };
 const G = 28, DRAG = 0.4, JUMP_V = 8.4;            // 跳 1.25 格高，空中约 0.6 秒
 const EYE = 1.62, EYE_SNEAK = 1.27;
@@ -200,6 +203,8 @@ export class Agent {
       // 沿折线走：先算出自己投影在路线上走到了哪（弧长 s），朝 s + 1.4 格的点走，眼睛看 s + 3.5 格的点。
       // 目标点沿路线连续移动，所以拐弯是圆的、视线也是连续转过去的（不会到一个拐点就突然转向）。
       if (!k.poly) k.poly = new Poly([[this.x, this.z], ...k.pts]);
+      // 跑酷：掉到 fallY 以下就算这一趟失败（下一件事一般是回到存档点）
+      if (k.fallY !== undefined && this.y < k.fallY) { k.done = true; this.gait = 'stop'; this.sim.events.push({ t, kind: 'fall', who: this.name }); return; }
       const P = k.poly, sp = P.project(this.x, this.z, k.sp || 0);
       k.sp = sp;
       const left = P.len - sp, stopD = SPEED[k.gait] / K_GROUND + 0.05;   // 松开 W 以后还会滑这么远
@@ -210,6 +215,15 @@ export class Agent {
       this.inputX = (tx - this.x) / d; this.inputZ = (tz - this.z) / d;
       this.gaze = P.at(Math.min(P.len + 2, sp + 3.5), true);
       this.sneak = k.gait === 'sneak';
+      // 跑酷的起跳：脚下马上就要踩空（再走一小步就没有方块托着）时跳——跟真人卡着边缘起跳一样
+      if (k.edgeJump && this.ground) {
+        const la = Math.max(0.04, Math.hypot(this.vx, this.vz) * DT * 1.5);
+        const sp = Math.hypot(this.vx, this.vz) || 1;
+        const ax = this.x + this.vx / sp * la, az = this.z + this.vz / sp * la;
+        if (sp > 1 && !this.sim.grounded(ax, this.y, az)) { this.wantJump = true; this.sim.events.push({ t, kind: 'jump', who: this.name, x: this.x, y: this.y, z: this.z }); }
+      }
+      // 在某个点起跳（原地跳、头顶有方块的跳）：jumpAt: [[x, z, 半径], ...]
+      if (k.jumpAt && this.ground) for (const j of k.jumpAt) if (!j.used && Math.hypot(this.x - j[0], this.z - j[1]) < (j[2] ?? 0.25)) { j.used = true; this.wantJump = true; this.sim.events.push({ t, kind: 'jump', who: this.name, x: this.x, y: this.y, z: this.z }); }
       return;
     }
     if (k.kind === 'bridge') {
@@ -286,20 +300,29 @@ export class Agent {
       const by = Math.floor(this.y + 0.01);
       if (S.solid(Math.floor(fx), by, Math.floor(fz)) && !S.solid(Math.floor(fx), by + 1, Math.floor(fz)) && !S.solid(Math.floor(fx), by + 2, Math.floor(fz))) this.wantJump = true;
     }
-    if (this.wantJump && this.ground) { this.vy = JUMP_V; this.ground = false; if (this.gait === 'sprint') { const sp = Math.hypot(this.vx, this.vz) || 1; this.vx += this.vx / sp * 0.6; this.vz += this.vz / sp * 0.6; } }
+    if (this.wantJump && this.ground) { this.vy = JUMP_V; this.ground = false; if (this.gait === 'sprint') { const sp = Math.hypot(this.vx, this.vz) || 1; this.vx += this.vx / sp * SPRINT_KICK; this.vz += this.vz / sp * SPRINT_KICK; } }
     // 竖直
-    if (!this.ground) { this.vy += (-G - DRAG * this.vy) * DT; }
+    if (!this.ground && !this.climbing) { this.vy += (-G - DRAG * this.vy) * DT; }
     // 分轴移动 + 碰撞；潜行时不往没有方块托着的地方走（原版的“蹲着不掉下去”）
+    const pushX = this.inputX, pushZ = this.inputZ;
+    let bumped = false;
     const nx = this.x + this.vx * DT;
-    if (!S.hits(nx, this.y, this.z) && !(this.sneak && this.ground && !S.grounded(nx, this.y, this.z))) this.x = nx; else this.vx = 0;
+    if (!S.hits(nx, this.y, this.z) && !(this.sneak && this.ground && !S.grounded(nx, this.y, this.z))) this.x = nx; else { if (S.hits(nx, this.y, this.z)) bumped = true; this.vx = 0; }
     const nz = this.z + this.vz * DT;
-    if (!S.hits(this.x, this.y, nz) && !(this.sneak && this.ground && !S.grounded(this.x, this.y, nz))) this.z = nz; else this.vz = 0;
+    if (!S.hits(this.x, this.y, nz) && !(this.sneak && this.ground && !S.grounded(this.x, this.y, nz))) this.z = nz; else { if (S.hits(this.x, this.y, nz)) bumped = true; this.vz = 0; }
+    // 梯子 / 藤蔓（原版 isOnLadder）：贴着往前推就往上爬，不推就慢慢往下滑
+    const climb = S.world.climb && S.world.climb(Math.floor(this.x), Math.floor(this.y + 0.01), Math.floor(this.z));
+    this.climbing = !!climb;
+    if (climb) {
+      this.vy = Math.max(this.vy, -CLIMB_V);
+      if (bumped || (Math.abs(pushX) + Math.abs(pushZ) > 0.1 && climb === 'push')) { this.vy = CLIMB_V; this.ground = false; }
+    }
     const ny = this.y + this.vy * DT;
     if (this.vy <= 0 && S.hits(this.x, ny, this.z)) {
       // 落地：站到方块顶上
       this.y = Math.floor(ny) + 1; this.vy = 0; this.ground = true;
     } else if (this.vy > 0 && S.hits(this.x, ny, this.z)) { this.vy = 0; }
-    else { this.y = ny; this.ground = S.grounded(this.x, this.y, this.z); if (this.ground) { this.y = Math.round(this.y); this.vy = 0; } else if (this.vy === 0) this.vy = -0.01; }
+    else { this.y = ny; this.ground = this.vy <= 0 && S.grounded(this.x, this.y, this.z); if (this.ground) { this.y = Math.round(this.y); this.vy = 0; } else if (this.vy === 0) this.vy = -0.01; }
     // 放的方块正好在脚下（垫高）：被顶上去
     if (S.hits(this.x, this.y, this.z, 0.5)) { this.y = Math.floor(this.y) + 1; this.vy = Math.max(0, this.vy); }
     // 视角晃动、走过的距离、腿的摆幅
